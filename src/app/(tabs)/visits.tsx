@@ -94,11 +94,12 @@ export default function Visits() {
   return (
     <Screen title="My visits" subtitle="Tap a booking to change it" refreshing={refreshing} onRefresh={pull} gap={18}>
       <Segmented value={tab} onChange={setTab} options={[["upcoming", `Upcoming · ${upcoming.length}`], ["past", `Past · ${past.length}`]]} />
+      <Button title="Find my booking" tone="blush" onPress={() => router.push("/find-booking")} />
       {offline && <Notice icon="info">Couldn&apos;t check for updates. Showing what was saved.</Notice>}
       <View key={tab} style={{ gap: 14 }}>
         {list.map((v, i) => <Enter key={v.ref} index={i}>{tab === "upcoming" && i === 0 ? <Hero visit={v} /> : <VisitRow visit={v} />}</Enter>)}
         {ready && list.length === 0 && (
-          <Empty title={tab === "upcoming" ? "Nothing booked yet" : "No past visits"} text="Bookings you make in this app appear here, with your prep list.">
+          <Empty title={tab === "upcoming" ? "Nothing booked yet" : "No past visits"} text="Your bookings and prep lists appear here.">
             <Button title="Book a visit" arrow onPress={() => router.navigate("/book")} style={{ alignSelf: "stretch" }} />
             <Button tone="blush" title="Browse looks" onPress={() => router.navigate("/lookbook")} style={{ alignSelf: "stretch" }} />
           </Empty>

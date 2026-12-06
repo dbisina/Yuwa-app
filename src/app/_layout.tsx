@@ -36,6 +36,8 @@ export default function RootLayout() {
         <Stack.Screen name="welcome" options={{ animation: "fade", gestureEnabled: false }} />
         <Stack.Screen name="visit/[ref]" />
         <Stack.Screen name="guide" />
+        <Stack.Screen name="find-booking" />
+        <Stack.Screen name="waitlist" />
         <Stack.Screen name="legal/[doc]" options={{ presentation: "modal", animation: "slide_from_bottom" }} />
         <Stack.Screen name="look/[id]" options={{ animation: "fade_from_bottom" }} />
       </Stack>
