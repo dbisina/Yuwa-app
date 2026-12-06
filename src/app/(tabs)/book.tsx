@@ -236,6 +236,7 @@ export default function Book() {
           {avail && !date && <Body>This service needs more time than a day allows online, or the diary is full. Please contact Yuwa to arrange it.</Body>}
           {avail && date && <SlotPicker days={avail.days} date={date} time={time} onDate={(d) => { setDate(d); setTime(null); }} onTime={(t) => { setTime(t); setError(""); }} />}
           {avail && date && !time && <Body size={13} color={c.muted} style={{ textAlign: "center" }}>Tap a start time to continue.</Body>}
+          {avail && <Button title="Join the waitlist" tone="blush" onPress={() => router.push({ pathname: "/waitlist", params: { service: String(v.id), from: date || avail.today } })} />}
           {problem}
           {!!error && !avail && <Button title="Try again" onPress={() => load(v.id)} />}
         </>

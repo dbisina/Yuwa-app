@@ -27,7 +27,7 @@ export type Status = "pending" | "confirmed" | "cancelled" | "expired";
 export type Payment = "none" | "due" | "paid" | "refunded" | "kept" | "refund_failed";
 /** What the website says about a booking, including what the customer may do now. */
 export type BookingView = {
-  ref: string; date: string; time: string; status: Status; payment: Payment; fee: number;
+  ref: string; serviceId?: number; date: string; time: string; status: Status; payment: Payment; fee: number;
   checkoutUrl?: string; canCancel: boolean; refundIfCancel: boolean; canReschedule: boolean;
   // What was agreed when booking. Visits saved by earlier versions of the app may not have these yet.
   charge?: number; refunded?: number; refundAmount?: number; changeHours?: number;
@@ -59,6 +59,9 @@ const json = { "Content-Type": "application/json" };
 export const getAvailability = (serviceId: number) => call<Availability>(`/api/availability?service=${serviceId}`);
 export const createBooking = (b: NewBooking) =>
   call<{ ref: string; token: string; status: Status; fee: number; charge: number; checkoutUrl?: string }>("/api/bookings", { method: "POST", headers: json, body: JSON.stringify(b) });
+
+export const joinWaitlist = (details: { serviceId: number; name: string; email: string; fromDate: string; toDate: string }) =>
+  call<{ ok: true }>("/api/waitlist", { method: "POST", headers: json, body: JSON.stringify(details) });
 
 export const getBooking = (ref: string, token: string, slots = false) =>
   call<{ booking: BookingView; days?: Record<string, string[]> }>(`/api/manage/${ref}${slots ? "?slots=1" : ""}`, { headers: { "x-booking-token": token } });
